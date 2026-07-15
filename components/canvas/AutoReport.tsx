@@ -20,17 +20,20 @@ export default function AutoReport() {
   const [reportText, setReportText] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
   const contentRef = useRef<HTMLDivElement>(null);
-  const hasAutoShownRef = useRef(false);
+  // Track which tables have already been offered an auto-report prompt.
+  // New uploads (or AI-created tables) trigger a fresh prompt, but
+  // switching between existing tables in the left panel does not.
+  const shownTablesRef = useRef<Set<string>>(new Set());
 
-  // Show auto-report only once when the first table is loaded
   useEffect(() => {
-    if (tables.length > 0 && !hasAutoShownRef.current) {
-      hasAutoShownRef.current = true;
+    const newTable = tables.find((t) => !shownTablesRef.current.has(t.tableName));
+    if (newTable) {
+      shownTablesRef.current.add(newTable.tableName);
       setState("prompt");
       setReportText("");
       setErrorMsg("");
     }
-  }, [tables.length]);
+  }, [tables]);
 
   // Auto-scroll content
   useEffect(() => {

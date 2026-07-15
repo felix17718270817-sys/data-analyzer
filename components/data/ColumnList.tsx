@@ -34,8 +34,8 @@ export default function ColumnList() {
   if (!tableName) return null;
 
   return (
-    <div className="p-3 border-t-2 border-black">
-      <div className="flex items-center justify-between mb-2">
+    <div className="flex flex-col flex-1 min-h-0 border-t-2 border-black">
+      <div className="flex items-center justify-between px-3 pt-3 pb-2 shrink-0">
         <h3 className="text-xs font-bold font-mono bg-black text-white px-2 py-0.5 uppercase tracking-wider">
           {t("data.columnList.title")}
         </h3>
@@ -44,7 +44,7 @@ export default function ColumnList() {
         </span>
       </div>
 
-      <div className="space-y-0.5 max-h-80 overflow-y-auto">
+      <div className="space-y-0.5 px-3 pb-3 overflow-y-auto flex-1 min-h-0">
         {columns.map((col) => (
           <div
             key={col.name}
@@ -77,7 +77,7 @@ export default function ColumnList() {
       </div>
 
       {columns.length > 0 && (
-        <div className="mt-2 flex flex-wrap gap-1">
+        <div className="flex flex-wrap gap-1 px-3 pb-2 shrink-0">
           {(["numeric", "text", "date", "boolean"] as ColumnMeta["type"][]).map((type) => {
             const count = columns.filter((c) => c.type === type).length;
             if (count === 0) return null;
