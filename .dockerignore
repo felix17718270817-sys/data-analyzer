@@ -1,0 +1,42 @@
+# ---- Dependencies ----
+node_modules
+.pnp
+.pnp.*
+
+# ---- Build output ----
+.next
+out
+build
+
+# ---- Git ----
+.git
+.gitignore
+
+# ---- Env (pass at runtime instead) ----
+.env
+.env.*
+!.env.example
+
+# ---- IDE / Editor ----
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+
+# ---- Test & Docs ----
+test-data
+README.md
+AGENTS.md
+CLAUDE.md
+
+# ---- Misc ----
+*.md
+coverage
+.vercel
+*.tsbuildinfo
+next-env.d.ts

@@ -1,0 +1,11 @@
+customer_id,name,region,segment,signup_date,total_orders,lifetime_value
+C001,Acme Corp,North,Enterprise,2023-01-10,45,12800.50
+C002,Startup Labs,West,SMB,2023-04-22,18,3200.00
+C003,Global Trade,South,Enterprise,2023-02-15,32,9450.75
+C004,Local Shop,East,SMB,2023-07-08,12,2100.30
+C005,Tech Giant,North,Enterprise,2022-11-01,78,25600.00
+C006,Family Store,South,Consumer,2023-09-14,8,980.50
+C007,Metro Mart,West,SMB,2023-05-30,22,5600.25
+C008,City Retail,East,Enterprise,2023-03-20,28,7800.00
+C009,Home Goods,North,Consumer,2024-01-05,5,450.80
+C010,Express Shop,South,SMB,2024-02-18,15,2800.60

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>风格板 — 数据分析站 UI 方向</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Source+Serif+4:opsz@8..60&family=Space+Mono&family=DM+Sans&family=DM+Serif+Display&family=Manrope&family=JetBrains+Mono&family=Work+Sans&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#1a1a1a; color:#e0e0e0; font-family:'DM Sans',sans-serif; padding:32px; }
+  h1 { text-align:center; font-size:1.6rem; margin-bottom:28px; color:#fff; letter-spacing:-0.02em; }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; max-width:1320px; margin:0 auto; }
+
+  .tile { border-radius:16px; overflow:hidden; }
+  .tile-header { padding:20px 24px; }
+  .tile-header h2 { font-size:1.15rem; margin-bottom:4px; }
+  .tile-header .tagline { font-size:0.8rem; opacity:0.7; }
+
+  .palette { display:flex; padding:0 24px 16px; gap:8px; }
+  .swatch { width:36px; height:36px; border-radius:50%; border:2px solid rgba(255,255,255,0.25); }
+
+  .preview { margin:0 24px 20px; border-radius:10px; padding:18px; }
+  .preview-label { font-size:0.7rem; text-transform:uppercase; letter-spacing:0.12em; opacity:0.5; margin-bottom:8px; }
+
+  .mini-table { width:100%; border-collapse:collapse; font-size:0.75rem; }
+  .mini-table th { text-align:left; font-weight:600; padding:4px 6px; border-bottom:1px solid rgba(255,255,255,0.1); font-size:0.65rem; text-transform:uppercase; letter-spacing:0.06em; }
+  .mini-table td { padding:4px 6px; }
+
+  .mini-btn { display:inline-block; padding:6px 16px; border-radius:6px; font-size:0.75rem; font-weight:600; margin-top:6px; }
+  .mini-input { width:100%; padding:7px 10px; border-radius:6px; border:1px solid; font-size:0.75rem; margin-bottom:6px; }
+
+  .font-show { margin:0 24px 12px; }
+  .font-title { font-size:1.3rem; margin-bottom:2px; }
+  .font-body { font-size:0.85rem; opacity:0.65; line-height:1.5; }
+  .font-mono { font-size:0.72rem; opacity:0.5; margin-top:4px; }
+
+  /* A — Editorial */
+  .tile-a { background:#faf7f2; color:#2c2416; }
+  .tile-a .tile-header { border-bottom:1px solid #e8e0d0; }
+  .tile-a .preview { background:#fff; border:1px solid #ede6d8; }
+  .tile-a .mini-table th { color:#8b7355; }
+  .tile-a .mini-input { background:#fff; border-color:#d4c8b0; color:#2c2416; }
+  .tile-a .mini-btn { background:#b8570a; color:#fff; }
+
+  /* B — Brutalist */
+  .tile-b { background:#f0f0f0; color:#0a0a0a; }
+  .tile-b .tile-header { border-bottom:3px solid #000; }
+  .tile-b .preview { background:#fff; border:2px solid #000; box-shadow:6px 6px 0 #f5c400; }
+  .tile-b .mini-table th { color:#000; border-bottom:2px solid #000; }
+  .tile-b .mini-table td { border-bottom:1px solid #ccc; }
+  .tile-b .mini-input { background:#fff; border:2px solid #000; color:#000; border-radius:0; }
+  .tile-b .mini-btn { background:#f5c400; color:#000; border:2px solid #000; border-radius:0; font-weight:700; }
+
+  /* C — Luxury Dark */
+  .tile-c { background:#1c1c1e; color:#d4c8b0; }
+  .tile-c .tile-header { border-bottom:1px solid #3a3028; }
+  .tile-c .preview { background:#242426; border:1px solid #3a3028; }
+  .tile-c .mini-table th { color:#c49a3c; border-bottom:1px solid #3a3028; }
+  .tile-c .mini-table td { border-bottom:1px solid rgba(255,255,255,0.05); }
+  .tile-c .mini-input { background:#1a1a1c; border-color:#3a3028; color:#d4c8b0; }
+  .tile-c .mini-btn { background:linear-gradient(135deg,#c49a3c,#a67c2e); color:#fff; }
+
+  /* D — Industrial */
+  .tile-d { background:#e8eaed; color:#1b2a3a; }
+  .tile-d .tile-header { border-bottom:2px solid #c44536; }
+  .tile-d .preview { background:#f4f6f8; border-left:3px solid #c44536; }
+  .tile-d .mini-table th { color:#c44536; border-bottom:2px solid #c44536; font-family:'JetBrains Mono',monospace; }
+  .tile-d .mini-input { background:#fff; border:1px solid #8899aa; color:#1b2a3a; font-family:'JetBrains Mono',monospace; border-radius:3px; }
+  .tile-d .mini-btn { background:#1b2a3a; color:#f4f6f8; border-radius:3px; text-transform:uppercase; letter-spacing:0.08em; font-size:0.68rem; }
+
+  .specs { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:0 24px 16px; font-size:0.72rem; opacity:0.6; }
+  .specs strong { display:block; font-size:0.62rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:2px; }
+
+  /* E — Cyber Tech with animated bubbles */
+  .tile-e { background:#0a0e17; color:#a0c8e8; position:relative; overflow:hidden; }
+  .tile-e .tile-header { border-bottom:1px solid rgba(0,210,255,0.25); position:relative; z-index:2; }
+  .tile-e .palette, .tile-e .font-show, .tile-e .preview, .tile-e .specs { position:relative; z-index:2; }
+  .tile-e .preview { background:rgba(0,25,45,0.7); border:1px solid rgba(0,210,255,0.2); backdrop-filter:blur(8px); }
+  .tile-e .mini-table th { color:#0ff; border-bottom:1px solid rgba(0,255,255,0.3); }
+  .tile-e .mini-table td { border-bottom:1px solid rgba(0,255,255,0.08); }
+  .tile-e .mini-input { background:rgba(0,20,40,0.8); border:1px solid rgba(0,255,255,0.25); color:#c0e8ff; border-radius:4px; }
+  .tile-e .mini-btn { background:linear-gradient(135deg,#00b4d8,#0077b6); color:#fff; box-shadow:0 0 20px rgba(0,180,216,0.3); border-radius:4px; }
+
+  /* Bubbles animation for tile E */
+  .bubbles-layer { position:absolute; inset:0; z-index:1; pointer-events:none; }
+  .bubble {
+    position:absolute; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(0,255,255,0.15) 0%, rgba(0,100,200,0.02) 70%);
+    border:1px solid rgba(0,200,255,0.08);
+    animation:float-up linear infinite;
+  }
+  @keyframes float-up {
+    0% { transform:translateY(105%) scale(0.3); opacity:0; }
+    10% { opacity:0.6; }
+    80% { opacity:0.3; }
+    100% { transform:translateY(-120%) scale(1.2); opacity:0; }
+  }
+  @keyframes pulse-glow {
+    0%,100% { box-shadow:0 0 4px rgba(0,200,255,0.05); }
+    50% { box-shadow:0 0 18px rgba(0,200,255,0.15); }
+  }
+  .tile-e { animation:pulse-glow 4s ease-in-out infinite; }
+
+  /* Grid line pattern */
+  .grid-lines {
+    position:absolute; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(0,180,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,180,255,0.03) 1px, transparent 1px);
+    background-size:40px 40px;
+  }
+</style>
+</head>
+<body>
+
+<h1>🎨 数据分析站 — 四种风格板</h1>
+
+<div class="grid">
+
+  <!-- A: Editorial -->
+  <div class="tile tile-a">
+    <div class="tile-header">
+      <h2 style="font-family:'Playfair Display',serif;">A · Editorial</h2>
+      <p class="tagline" style="font-family:'Source Serif 4',serif;">像读一份精心排版的数据年报</p>
+    </div>
+    <div class="palette">
+      <div class="swatch" style="background:#faf7f2"></div>
+      <div class="swatch" style="background:#2c2416"></div>
+      <div class="swatch" style="background:#8b7355"></div>
+      <div class="swatch" style="background:#b8570a"></div>
+    </div>
+    <div class="font-show">
+      <div class="font-title" style="font-family:'Playfair Display',serif;">Playfair Display · 标题</div>
+      <div class="font-body" style="font-family:'Source Serif 4',serif;">Source Serif 4 · 正文排版，温暖而有质感的阅读节奏</div>
+      <div class="font-mono" style="font-family:'Space Mono',monospace;">Space Mono · SELECT * FROM data LIMIT 10</div>
+    </div>
+    <div class="preview">
+      <div class="preview-label">数据卡片</div>
+      <table class="mini-table">
+        <tr><th>产品</th><th>收入</th><th>增长</th></tr>
+        <tr><td>Widget A</td><td>2,189</td><td style="color:#b8570a">↑12.4%</td></tr>
+        <tr><td>Widget B</td><td>2,050</td><td style="color:#b8570a">↑8.1%</td></tr>
+      </table>
+      <div class="mini-btn" style="font-family:'DM Sans',sans-serif;">生成报告</div>
+    </div>
+    <div class="specs">
+      <div><strong>底色</strong>暖羊皮纸 #faf7f2</div>
+      <div><strong>强调</strong>焦琥珀 #b8570a</div>
+      <div><strong>适合</strong>报告 / 展示</div>
+      <div><strong>气质</strong>精致 · 可读</div>
+    </div>
+  </div>
+
+  <!-- B: Brutalist -->
+  <div class="tile tile-b">
+    <div class="tile-header" style="background:#fff;">
+      <h2 style="font-family:'Space Mono',monospace;">B · Brutalist</h2>
+      <p class="tagline" style="font-family:'DM Sans',sans-serif;">裸露结构、诚实直接、像终端工具</p>
+    </div>
+    <div class="palette">
+      <div class="swatch" style="background:#f0f0f0; border-color:rgba(0,0,0,0.3)"></div>
+      <div class="swatch" style="background:#0a0a0a"></div>
+      <div class="swatch" style="background:#f5c400"></div>
+      <div class="swatch" style="background:#ef4444"></div>
+    </div>
+    <div class="font-show">
+      <div class="font-title" style="font-family:'Space Mono',monospace;">SPACE MONO · HEADING</div>
+      <div class="font-body" style="font-family:'DM Sans',sans-serif;">DM Sans · body text, unapologetically functional</div>
+      <div class="font-mono" style="font-family:'Space Mono',monospace;">Space Mono · avg(revenue) → 462.16</div>
+    </div>
+    <div class="preview">
+      <div class="preview-label" style="font-family:'Space Mono',monospace;">DATA PANEL</div>
+      <table class="mini-table" style="font-family:'Space Mono',monospace;">
+        <tr><th>COL</th><th>MEAN</th><th>STD</th></tr>
+        <tr><td>qty</td><td>17.2</td><td>6.94</td></tr>
+        <tr><td>price</td><td>29.68</td><td>12.8</td></tr>
+      </table>
+      <div class="mini-btn" style="font-family:'Space Mono',monospace;">RUN ANALYSIS</div>
+    </div>
+    <div class="specs">
+      <div><strong>底色</strong>水泥灰 #f0f0f0</div>
+      <div><strong>强调</strong>信号黄 #f5c400</div>
+      <div><strong>适合</strong>工具 / 终端</div>
+      <div><strong>气质</strong>硬核 · 直接</div>
+    </div>
+  </div>
+
+  <!-- C: Luxury Dark -->
+  <div class="tile tile-c">
+    <div class="tile-header">
+      <h2 style="font-family:'DM Serif Display',serif;">C · Luxury Dark</h2>
+      <p class="tagline" style="font-family:'Manrope',sans-serif;">高端仪表盘，Bloomberg 式的数据终端</p>
+    </div>
+    <div class="palette">
+      <div class="swatch" style="background:#1c1c1e"></div>
+      <div class="swatch" style="background:#d4c8b0"></div>
+      <div class="swatch" style="background:#c49a3c"></div>
+      <div class="swatch" style="background:#242426"></div>
+    </div>
+    <div class="font-show">
+      <div class="font-title" style="font-family:'DM Serif Display',serif;">DM Serif Display · 标题</div>
+      <div class="font-body" style="font-family:'Manrope',sans-serif;">Manrope · 正文轻量无衬线，适合密集信息面板</div>
+      <div class="font-mono" style="font-family:'JetBrains Mono',monospace;">JetBrains Mono · stddev(revenue) = 105.97</div>
+    </div>
+    <div class="preview">
+      <div class="preview-label">市场概览</div>
+      <table class="mini-table" style="font-family:'Manrope',sans-serif;">
+        <tr><th>指标</th><th>当前</th><th>变化</th></tr>
+        <tr><td>总收入</td><td style="color:#c49a3c">¥6,931</td><td style="color:#c49a3c">+5.7%</td></tr>
+        <tr><td>订单数</td><td>15</td><td style="color:#c49a3c">+2</td></tr>
+      </table>
+      <div class="mini-btn" style="font-family:'Manrope',sans-serif;">Analytics →</div>
+    </div>
+    <div class="specs">
+      <div><strong>底色</strong>曜石黑 #1c1c1e</div>
+      <div><strong>强调</strong>香槟金 #c49a3c</div>
+      <div><strong>适合</strong>看板 / 金融</div>
+      <div><strong>气质</strong>高端 · 沉稳</div>
+    </div>
+  </div>
+
+  <!-- D: Industrial -->
+  <div class="tile tile-d">
+    <div class="tile-header">
+      <h2 style="font-family:'JetBrains Mono',monospace;">D · Industrial</h2>
+      <p class="tagline" style="font-family:'Work Sans',sans-serif;">精准可靠，像工厂控制面板</p>
+    </div>
+    <div class="palette">
+      <div class="swatch" style="background:#e8eaed"></div>
+      <div class="swatch" style="background:#1b2a3a"></div>
+      <div class="swatch" style="background:#c44536"></div>
+      <div class="swatch" style="background:#8899aa"></div>
+    </div>
+    <div class="font-show">
+      <div class="font-title" style="font-family:'JetBrains Mono',monospace;">JetBrains Mono · 标题</div>
+      <div class="font-body" style="font-family:'Work Sans',sans-serif;">Work Sans · 正文清晰中性，稳定可靠</div>
+      <div class="font-mono" style="font-family:'JetBrains Mono',monospace;">JetBrains Mono · corr(q,r) = 0.8942</div>
+    </div>
+    <div class="preview">
+      <div class="preview-label" style="font-family:'JetBrains Mono',monospace;">SENSOR READOUT</div>
+      <table class="mini-table" style="font-family:'JetBrains Mono',monospace;">
+        <tr><th>PARAM</th><th>VAL</th><th>STAT</th></tr>
+        <tr><td>VOLUME</td><td>2,189</td><td style="color:#2d7a4a">OK</td></tr>
+        <tr><td>ANOMALY</td><td>1</td><td style="color:#c44536">WARN</td></tr>
+      </table>
+      <div class="mini-btn" style="font-family:'Work Sans',sans-serif;">DIAGNOSE</div>
+    </div>
+    <div class="specs">
+      <div><strong>底色</strong>钢板灰 #e8eaed</div>
+      <div><strong>强调</strong>铁锈红 #c44536</div>
+      <div><strong>适合</strong>工程 / 监控</div>
+      <div><strong>气质</strong>严谨 · 可靠</div>
+    </div>
+  </div>
+
+</div>
+
+  <!-- E: Cyber Tech -->
+  <div class="tile tile-e" style="grid-column:1/-1;">
+    <div class="grid-lines"></div>
+    <div class="bubbles-layer">
+      <div class="bubble" style="left:5%; width:60px; height:60px; animation-duration:12s; animation-delay:0s;"></div>
+      <div class="bubble" style="left:12%; width:40px; height:40px; animation-duration:9s; animation-delay:1.5s;"></div>
+      <div class="bubble" style="left:22%; width:80px; height:80px; animation-duration:14s; animation-delay:0.8s;"></div>
+      <div class="bubble" style="left:35%; width:30px; height:30px; animation-duration:7s; animation-delay:2s;"></div>
+      <div class="bubble" style="left:48%; width:55px; height:55px; animation-duration:11s; animation-delay:0.3s;"></div>
+      <div class="bubble" style="left:58%; width:70px; height:70px; animation-duration:13s; animation-delay:1.2s;"></div>
+      <div class="bubble" style="left:68%; width:35px; height:35px; animation-duration:8s; animation-delay:2.5s;"></div>
+      <div class="bubble" style="left:75%; width:90px; height:90px; animation-duration:15s; animation-delay:0.5s;"></div>
+      <div class="bubble" style="left:85%; width:45px; height:45px; animation-duration:10s; animation-delay:1.8s;"></div>
+      <div class="bubble" style="left:92%; width:50px; height:50px; animation-duration:11.5s; animation-delay:3s;"></div>
+    </div>
+    <div class="tile-header">
+      <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:700; background:linear-gradient(135deg,#0ff,#4da8da); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">E · Cyber Tech</h2>
+      <p class="tagline" style="font-family:'DM Sans',sans-serif; color:#78c8e8;">动态粒子 + 霓虹数据流，沉浸式科技终端</p>
+    </div>
+    <div class="palette">
+      <div class="swatch" style="background:#0a0e17; border-color:rgba(0,210,255,0.4)"></div>
+      <div class="swatch" style="background:#00d2ff; border-color:rgba(0,210,255,0.6)"></div>
+      <div class="swatch" style="background:#0077b6"></div>
+      <div class="swatch" style="background:#a0c8e8; border-color:rgba(160,200,232,0.4)"></div>
+    </div>
+    <div class="font-show">
+      <div class="font-title" style="font-family:'Space Grotesk',sans-serif; font-weight:700; background:linear-gradient(135deg,#0ff,#4da8da); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Space Grotesk · 标题</div>
+      <div class="font-body" style="font-family:'DM Sans',sans-serif; color:#a0c8e8;">DM Sans · 正文轻量，与霓虹标题形成反差</div>
+      <div class="font-mono" style="font-family:'JetBrains Mono',monospace; color:#0ff;">JetBrains Mono · SELECT * FROM future</div>
+    </div>
+    <div style="display:flex; gap:16px; padding:0 24px 20px; position:relative; z-index:2;">
+      <div class="preview" style="flex:1; margin:0;">
+        <div class="preview-label" style="color:#0ff;">数据流</div>
+        <table class="mini-table">
+          <tr><th>节点</th><th>吞吐</th><th>延迟</th></tr>
+          <tr><td>α-node</td><td style="color:#0ff">2.1K</td><td>12ms</td></tr>
+          <tr><td>β-node</td><td style="color:#0ff">1.8K</td><td>9ms</td></tr>
+          <tr><td>γ-node</td><td style="color:#0ff">3.4K</td><td>6ms</td></tr>
+        </table>
+      </div>
+      <div class="preview" style="flex:1; margin:0;">
+        <div class="preview-label" style="color:#0ff;">控制台</div>
+        <div class="mini-input" placeholder="SQL query..." style="margin-bottom:8px;">SELECT * FROM metrics</div>
+        <div class="mini-btn" style="width:100%;text-align:center;font-family:'Space Grotesk',sans-serif;">▸ EXECUTE</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#0ff;margin-top:8px;opacity:0.6;">> 3 rows returned in 8ms</div>
+      </div>
+    </div>
+    <div class="specs">
+      <div><strong>底色</strong>深空黑 #0a0e17</div>
+      <div><strong>强调</strong>霓虹青 #00d2ff</div>
+      <div><strong>适合</strong>仪表盘 / 监控</div>
+      <div><strong>气质</strong>未来 · 沉浸</div>
+    </div>
+  </div>
+
+</div>
+
+<p style="text-align:center; margin-top:28px; font-size:0.78rem; opacity:0.4;">
+  五种风格板 · 挑选一个方向后，再做具体 UI 实现
+</p>
+
+</body>
+</html>

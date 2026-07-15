@@ -1,0 +1,26 @@
+# ============================================================
+# Data Analyzer — Docker Compose
+# ============================================================
+# Start:  docker compose up -d
+# Stop:   docker compose down
+# Logs:   docker compose logs -f
+# Rebuild after code changes: docker compose up -d --build
+
+services:
+  data-analyzer:
+    build: .
+    container_name: data-analyzer
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      # ---- AI API Configuration (REQUIRED) ----
+      - AI_API_KEY=${AI_API_KEY}
+      - AI_BASE_URL=${AI_BASE_URL:-https://api.deepseek.com}
+      - AI_MODEL=${AI_MODEL:-deepseek-chat}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:3000"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
